@@ -7,21 +7,6 @@
  *   Webflow.push(readyFunction);
  */
 
-  (function () {
-    function removeNetlifyBadge() {
-      document.querySelectorAll('body > div, body > aside, [id*="netlify"], [class*="netlify"]').forEach((el) => {
-        const text = (el.innerText || (el.shadowRoot && el.shadowRoot.textContent) || '').trim();
-        if (text.includes('Powered by Netlify') || text.includes('Build your own site with Netlify')) {
-          el.remove();
-        }
-      });
-    }
-
-    removeNetlifyBadge();
-    const observer = new MutationObserver(removeNetlifyBadge);
-    observer.observe(document.body, { childList: true, subtree: false });
-  })();
-
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
