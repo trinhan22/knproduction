@@ -7762,13 +7762,59 @@ blockquote {
 }
 
 .about-hero {
-  z-index: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  min-height: 100svh;
-  padding: 5em;
+  min-height: 100vh;
+}
+
+.about-hero .fl-act-hero-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.about-hero .fl-act-hero-bg-layout {
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  align-items: stretch;
+}
+
+.about-hero .fl-act-hero-bg-column {
   display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.about-hero .fl-act-hero-bg-column img {
+  flex: 1 1 0;
+  width: 100%;
+  height: 33.333%;
+  object-fit: cover;
+}
+
+.about-hero .fl-act-hero-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.67); /* Increase toward 0.85 for darker, or decrease toward 0.55 for lighter */
+  z-index: 1;
+}
+
+.about-hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .about-hero-heading {

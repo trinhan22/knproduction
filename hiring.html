@@ -73,358 +73,833 @@
   <link rel="stylesheet" href="css/swiper-bundle.min.css" />
   <link rel="stylesheet" href="css/plyr.css" />
 
-  <style>
-    html, body {
-      font-family: 'Montserrat', sans-serif;
-    }
-    input, textarea, button, select {
-      font-family: 'Montserrat', sans-serif;
-    }
-    .letter { display: inline-block; opacity: 0; }
-    .tricksword {
-      white-space: nowrap; display: inline-block; opacity: 0;
-      overflow: hidden; height: 1.07em; line-height: 1;
-    }
-    .page-background:after, .noise-overlay:after {
-      top: -10rem; left: -10rem; width: calc(100% + 20rem); height: calc(100% + 20rem);
-      z-index: 1; content: ""; position: absolute; pointer-events: none;
-      background-position: 50%; background-image: url('images/6580ce8d8c6a36fef35b35a4_WebsiteGrain.1.webp');
-      animation: noise 2s steps(2) infinite; mix-blend-mode: multiply;
-    }
-    @keyframes noise {
-      0% { transform: translate3d(0, 9rem, 0) }
-      10% { transform: translate3d(-1rem, -4rem, 0) }
-      20% { transform: translate3d(-8rem, 2rem, 0) }
-      30% { transform: translate3d(9rem, -9rem, 0) }
-      40% { transform: translate3d(-2rem, 7rem, 0) }
-      50% { transform: translate3d(-9rem, -4rem, 0) }
-      60% { transform: translate3d(2rem, 6rem, 0) }
-      70% { transform: translate3d(7rem, -8rem, 0) }
-      80% { transform: translate3d(-9rem, 1rem, 0) }
-      90% { transform: translate3d(6rem, -5rem, 0) }
-      to { transform: translate3d(-7rem, 0, 0) }
-    }
-    
-    /* Footer Form */
-    .emailoctopus-form-wrapper input[type="email"],
-    .emailoctopus-form-wrapper input[type="text"] {
-      color: #9c9c9c; background-color: rgba(0, 0, 0, 0); border: 1px solid rgba(129, 129, 139, .3);
-      flex: 0 auto; margin-bottom: 0; padding: .75em 1.375em; font-size: 16px !important;
-      border-radius: 0; font-weight: 400; transition: border-color .3s;
-      border: 0px solid white; border-bottom: 1px solid; padding-left: 0; padding-right: 0;
-    }
-    .emailoctopus-form-wrapper input[type="submit"] {
-      width: 10rem; color: rgba(255, 255, 255, .9); text-align: center; letter-spacing: 2px;
-      background-color: rgba(156, 156, 156, .7); justify-content: center; align-items: center;
-      padding: 10px 22px; font-size: 16px !important; border-radius: 0; font-weight: 500;
-      transition: transform .4s, background-color .4s;
-    }
-    form.emailoctopus-form { display: flex; flex-direction: column; align-items: flex-start; }
+<style>
+  :root {
+    --kn-accent: #23a99e;
+    --kn-accent-dark: #177870;
+    --kn-accent-hover: #2bc2b5;
+    --kn-accent-glow: rgba(35, 169, 158, 0.35);
+    --kn-accent-subtle: rgba(35, 169, 158, 0.12);
+    --kn-border: rgba(35, 169, 158, 0.22);
+    --kn-border-hover: rgba(35, 169, 158, 0.6);
+    --kn-surface: linear-gradient(155deg, #141616 0%, #090a0a 100%);
+    --kn-surface-elevated: linear-gradient(155deg, #181b1b 0%, #0c0d0d 100%);
+    --kn-text-primary: #ffffff;
+    --kn-text-secondary: #b8bcbc;
+    --kn-text-muted: #7c8282;
+    --kn-radius-lg: 24px;
+    --kn-radius-md: 14px;
+    --kn-radius-pill: 999px;
+    --kn-transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
 
-    /* ========================================================
-       CẢI TIẾN HERO FULLSCREEN & CẤU TRÚC 2 CỘT TUYỂN DỤNG
-       ======================================================== */
-    .fl-act-hero-section {
-        width: 100vw;
-        height: 100vh;
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-    }
-    .fl-act-hero-sticky-bg-wrapper {
-        position: absolute;
-        top: 0; left: 0; width: 100%; height: 100%;
-        z-index: 1;
-    }
-    .fl-act-hero-background {
-        width: 100%; height: 100%;
-    }
-    .fl-act-hero-bg-layout {
-        display: flex; width: 100%; height: 100%; opacity: 0.35;
-    }
-    .fl-act-hero-bg-column {
-        flex: 1; display: flex; flex-direction: column; gap: 20px;
-    }
-    .fl-act-hero-bg-column img {
-        width: 100%; height: 100%; object-fit: cover;
-    }
-    .fl-act-hero-overlay {
-        position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-        background: linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0.9));
-        z-index: 2;
-    }
-    .fl-act-hero-fake-section {
-        position: relative; z-index: 3; text-align: center; width: 100%;
-    }
+  /* ========================================================
+     BASE & TYPOGRAPHY
+     ======================================================== */
+  html, body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #060606;
+    color: var(--kn-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-    /* Hiring Layout */
-    .kn-hiring-section { padding: 100px 0; color: white; }
-    .kn-hiring-layout { display: flex; gap: 50px; align-items: flex-start; margin-top: 40px; }
-    
-    /* Sidebar */
-    .kn-sidebar { width: 340px; flex-shrink: 0; position: sticky; top: 120px; z-index: 10; }
-    
-    /* Làm dày nút Badge */
-    .kn-badge {
-        background-color: #23a99e; color: #fff; display: inline-flex; 
-        align-items: center; justify-content: center;
-        padding: 12px 24px; /* Tăng padding trên/dưới để nút dày hơn */
-        border-radius: 30px; font-size: 12px; font-weight: 700; text-transform: uppercase; 
-        margin-bottom: 30px; /* Căn lề dưới */
-        letter-spacing: 1.5px;
-        box-shadow: 0 4px 12px rgba(35, 169, 158, 0.4);
-    }
-    
-    .kn-contact-card {
-        background: linear-gradient(145deg, #121212, #080808); border: 1px solid rgba(35, 169, 158, 0.2); border-radius: 24px;
-        padding: 45px 30px 35px; position: relative; 
-        margin-top: 0; 
-        box-shadow: 0 10px 30px rgba(0,0,0,0.5); transition: 0.3s;
-    }
-    .kn-contact-card:hover { 
-        border-color: rgba(35, 169, 158, 0.5); 
-        transform: translateY(-4px); 
-    }
-    .kn-icon-circle {
-        width: 64px; height: 64px; background: linear-gradient(135deg, #23a99e, #177870); border-radius: 50%;
-        display: flex; align-items: center; justify-content: center; position: absolute; top: -32px; left: 30px;
-        box-shadow: 0 6px 20px rgba(35, 169, 158, 0.5);
-    }
-    .kn-icon-circle svg { fill: #fff; width: 28px; height: 28px; }
-    .kn-contact-card h2 { font-size: 24px; font-weight: 800; margin-bottom: 15px; line-height: 1.3; color: white; }
-    .kn-contact-card p { color: #aaa; font-size: 14px; margin-bottom: 20px; line-height: 1.6; }
-    .kn-contact-card .email { font-weight: 700; font-size: 15px; margin-bottom: 25px; display: block; color: #23a99e; }
-    .kn-btn {
-        background-color: #23a99e; color: #fff; padding: 12px 26px; border-radius: 30px; font-weight: 700; font-size: 14px;
-        display: inline-flex; align-items: center; gap: 10px; cursor: pointer; border: none; transition: 0.3s; text-decoration: none;
-        box-shadow: 0 4px 15px rgba(35, 169, 158, 0.3);
-    }
-    .kn-btn:hover { background-color: #1b8a81; transform: translateY(-2px); }
-    .kn-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+  input, textarea, button, select {
+    font-family: 'Montserrat', sans-serif;
+  }
 
-    /* ========================================================
-       CẤU TRÚC MAIN CONTENT - BẢNG TUYỂN DỤNG CHUYÊN NGHIỆP
-       ======================================================== */
-    .kn-main-content { flex-grow: 1; min-width: 0; }
-    
-    /* Filters & Search */
-    .kn-filters { 
-        display: flex; gap: 15px; 
-        margin-bottom: 30px; /* Khớp với margin-bottom của .kn-badge */
-        /* Đã xóa giới hạn height: 35px để thanh search tự do giãn nở */
-    }
-    .kn-search-box {
-        flex-grow: 1; display: flex; align-items: center; background-color: #111;
-        border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; 
-        padding: 2px 20px; /* Thêm padding bao quanh box */
-        transition: all 0.3s ease; box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
-    }
-    .kn-search-box:focus-within { border-color: #23a99e; box-shadow: 0 0 0 1px #23a99e; }
-    
-    /* Làm dày ô nhập liệu */
-    .kn-search-box input { 
-        border: none; background: transparent; color: white; 
-        padding: 11px 0; /* Tăng chiều cao vùng nhập liệu để box dày lên */
-        width: 100%; outline: none; font-size: 15px; 
-    }
-    .kn-search-box input::placeholder { color: #666; font-style: italic; }
-    .kn-search-box svg { fill: #666; width: 20px; margin-right: 12px; }
+  .letter {
+    display: inline-block;
+    opacity: 0;
+  }
 
-    /* Job List & Hover Effect */
-    .kn-job-list { 
-        display: flex; flex-direction: column; gap: 15px; 
-        margin-top: 0; /* Bỏ margin-top vì đã dùng margin-bottom ở .kn-filters */
-    }
-    .kn-job-item {
-        display: flex; justify-content: space-between; align-items: center; 
-        padding: 35px 30px; 
-        background: linear-gradient(145deg, #121212, #080808); /* Nền Gradient giống hệt Card */
-        border: 1px solid rgba(35, 169, 158, 0.2); /* Viền giống Card */
-        border-radius: 24px; /* Bo góc 24px giống Card */
-        box-shadow: 0 10px 30px rgba(0,0,0,0.5); /* Đổ bóng giống Card */
-        transition: all 0.3s ease;
-    }
-    
-    .kn-job-item:hover { 
-        border-color: rgba(35, 169, 158, 0.5); /* Hover sáng viền giống Card */
-        transform: translateY(-4px); /* Hover nhấc lên giống Card */
-    }
-    .kn-job-info h3 { font-size: 22px; font-weight: 700; margin-bottom: 12px; color: white; letter-spacing: -0.5px; }
-    .kn-tags { display: flex; gap: 8px; flex-wrap: wrap; }
-    .kn-tag { border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); border-radius: 20px; padding: 6px 14px; font-size: 12px; color: #bbb; font-weight: 500; }
-    .kn-tag.highlight { border-color: rgba(35,169,158,0.4); background: rgba(35,169,158,0.1); color: #23a99e; }
-    
-    .no-results { text-align: center; color: #888; padding: 40px; font-size: 15px; display: none; background: #111; border-radius: 16px; border: 1px dashed rgba(255,255,255,0.1); }
+  .tricksword {
+    white-space: nowrap;
+    display: inline-block;
+    opacity: 0;
+    overflow: hidden;
+    height: 1.07em;
+    line-height: 1;
+  }
 
-    /* Job Detail View */
-    #kn-job-detail-view { display: none; background: #111; padding: 40px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.06); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
-    .kn-back-btn { display: inline-flex; align-items: center; gap: 8px; color: #888; font-size: 13px; font-weight: 600; cursor: pointer; margin-bottom: 25px; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; }
-    .kn-back-btn svg { width: 16px; fill: currentColor; }
-    .kn-back-btn:hover { color: #23a99e; transform: translateX(-5px); }
-    
-    .kn-detail-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; flex-wrap: wrap; gap: 15px; }
-    .kn-detail-header h2 { 
-        font-size: 22px; /* Thu nhỏ từ 24px xuống 22px */
-        font-weight: 800; margin-bottom: 10px; 
-        color: white; letter-spacing: -0.5px; line-height: 1.3; 
-    }
-    .kn-divider { height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.1), transparent); margin: 25px 0; }
-    
-    /* ========================================================
-       CĂN CHỈNH NỘI DUNG CHI TIẾT CÔNG VIỆC (ĐỒNG BỘ SIZE CHỮ)
-       ======================================================== */
-    .kn-job-desc { 
-        color: #d1d1d1; 
-        text-align: justify; 
-    }
-    
-    /* Tiêu đề chính (VD: TỔNG QUAN CHƯƠNG TRÌNH) */
-    .kn-job-desc h4 { 
-        font-size: 16px; 
-        font-weight: 700; margin-bottom: 15px; 
-        color: white; border-left: 3px solid #23a99e; padding-left: 12px; 
-        text-align: left; text-transform: uppercase; letter-spacing: 1px; 
-    }
-    
-    /* Tiêu đề phụ (VD: Mô tả công việc...) */
-    .kn-job-desc h5 { 
-        font-size: 15px; 
-        font-weight: 700; margin: 25px 0 15px 0; 
-        color: #23a99e; text-align: left; 
-    }
-    
-    /* ÉP BUỘC ĐỒNG BỘ SIZE CHỮ GIỮA ĐOẠN VĂN VÀ DANH SÁCH */
-    .kn-job-desc p, 
-    .kn-job-desc li { 
-        font-size: 14px; /* Fix cứng size chữ để không bị to bất thường */
-        line-height: 1.7; /* Khoảng cách dòng dễ đọc */
-        margin-bottom: 12px; 
-    }
-    
-    .kn-job-desc strong { 
-        color: white; font-weight: 700; 
-    }
-    
-    /* Tinh chỉnh lề cho danh sách gạch đầu dòng */
-    .kn-job-desc ul { 
-        margin-left: 20px; 
-        margin-bottom: 20px; 
-    }
-    .kn-job-desc li { 
-        list-style-type: square; 
-        color: #d1d1d1; 
-        padding-left: 8px; /* Đẩy chữ cách xa dấu chấm vuông 1 xíu cho thoáng */
-    }
+  /* ========================================================
+     FILM GRAIN OVERLAY
+     ======================================================== */
+  .page-background:after,
+  .noise-overlay:after {
+    content: "";
+    position: absolute;
+    top: -10rem;
+    left: -10rem;
+    width: calc(100% + 20rem);
+    height: calc(100% + 20rem);
+    z-index: 1;
+    pointer-events: none;
+    background-position: 50%;
+    background-image: url('images/6580ce8d8c6a36fef35b35a4_WebsiteGrain.1.webp');
+    animation: noise 2s steps(2) infinite;
+    mix-blend-mode: multiply;
+  }
 
-    /* Hiệu ứng chuyển cảnh (Animation) */
-    #kn-job-list-view, #kn-job-detail-view { transition: opacity 0.4s ease, transform 0.4s ease; }
+  @keyframes noise {
+    0%   { transform: translate3d(0, 9rem, 0); }
+    10%  { transform: translate3d(-1rem, -4rem, 0); }
+    20%  { transform: translate3d(-8rem, 2rem, 0); }
+    30%  { transform: translate3d(9rem, -9rem, 0); }
+    40%  { transform: translate3d(-2rem, 7rem, 0); }
+    50%  { transform: translate3d(-9rem, -4rem, 0); }
+    60%  { transform: translate3d(2rem, 6rem, 0); }
+    70%  { transform: translate3d(7rem, -8rem, 0); }
+    80%  { transform: translate3d(-9rem, 1rem, 0); }
+    90%  { transform: translate3d(6rem, -5rem, 0); }
+    100% { transform: translate3d(-7rem, 0, 0); }
+  }
 
-    /* ========================================================
-       TỐI ƯU HIỂN THỊ TRÊN MOBILE (RESPONSIVE)
-       ======================================================== */
-    @media (max-width: 767px) {
-        .kn-job-item { 
-            flex-direction: column; 
-            align-items: flex-start; 
-            gap: 20px; 
-            padding: 25px 20px; 
-        }
-        .kn-job-item .kn-btn { 
-            width: 100%; /* Tràn viền nút bấm trên mobile */
-            justify-content: center; 
-        }
-        #kn-job-detail-view { 
-            padding: 30px 20px; /* Thu nhỏ khoảng cách lề */
-        }
-        .kn-detail-header { 
-            flex-direction: column; 
-            align-items: flex-start; 
-            gap: 20px; 
-        }
-        .kn-detail-header .kn-btn { 
-            width: 100%; 
-            justify-content: center; 
-        }
-        .kn-detail-header h2 { font-size: 26px; }
-    }
+  /* ========================================================
+     FOOTER FORM
+     ======================================================== */
+  form.emailoctopus-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
 
-    /* ========================================================
-       CẢI TIẾN PHẦN "PHÁT TRIỂN CÙNG NHAU" (ĐỒNG BỘ GIAO DIỆN)
-       ======================================================== */
+  .emailoctopus-form-wrapper input[type="email"],
+  .emailoctopus-form-wrapper input[type="text"] {
+    color: #b0b0b0;
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    flex: 0 auto;
+    margin-bottom: 0;
+    padding: 0.75em 0;
+    font-size: 16px !important;
+    border-radius: 0;
+    font-weight: 400;
+    transition: border-color 0.3s ease, color 0.3s ease;
+  }
+
+  .emailoctopus-form-wrapper input[type="email"]:focus,
+  .emailoctopus-form-wrapper input[type="text"]:focus {
+    outline: none;
+    color: #fff;
+    border-bottom-color: var(--kn-accent);
+  }
+
+  .emailoctopus-form-wrapper input[type="submit"] {
+    width: 10.5rem;
+    color: rgba(255, 255, 255, 0.95);
+    text-align: center;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background-color: rgba(156, 156, 156, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    justify-content: center;
+    align-items: center;
+    padding: 11px 22px;
+    font-size: 14px !important;
+    border-radius: 0;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--kn-transition);
+  }
+
+  .emailoctopus-form-wrapper input[type="submit"]:hover {
+    background-color: var(--kn-accent);
+    border-color: var(--kn-accent);
+    transform: translateY(-2px);
+  }
+
+  /* ========================================================
+     HERO SECTION FULLSCREEN
+     ======================================================== */
+  .fl-act-hero-section {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .fl-act-hero-sticky-bg-wrapper {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .fl-act-hero-background {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+
+  .fl-act-hero-bg-layout {
+    display: flex;
+    gap: 18px;
+    width: 100%;
+    height: 100%;
+    opacity: 0.38;
+    filter: saturate(0.85) contrast(1.05);
+  }
+
+  .fl-act-hero-bg-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    height: 100%;
+  }
+
+  .fl-act-hero-bg-column img {
+    flex: 1 1 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  .fl-act-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.45) 0%, rgba(6, 6, 6, 0.92) 85%),
+      linear-gradient(to bottom, rgba(6, 6, 6, 0.55) 0%, rgba(6, 6, 6, 0.98) 100%);
+    z-index: 2;
+  }
+
+  .fl-act-hero-fake-section {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    width: 100%;
+    padding: 0 24px;
+  }
+
+  /* ========================================================
+     BUTTONS & BADGES
+     ======================================================== */
+  .kn-badge {
+    background: linear-gradient(135deg, var(--kn-accent), var(--kn-accent-dark));
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: var(--kn-radius-pill);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    letter-spacing: 1.8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 6px 20px rgba(35, 169, 158, 0.35);
+  }
+
+  .kn-btn {
+    background: linear-gradient(135deg, var(--kn-accent) 0%, #1c8e84 100%);
+    color: #fff;
+    padding: 13px 28px;
+    border-radius: var(--kn-radius-pill);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 6px 20px rgba(35, 169, 158, 0.28);
+    transition: var(--kn-transition);
+  }
+
+  .kn-btn:hover {
+    background: linear-gradient(135deg, var(--kn-accent-hover) 0%, var(--kn-accent) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(35, 169, 158, 0.45);
+  }
+
+  .kn-btn:active {
+    transform: translateY(0);
+  }
+
+  .kn-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    transition: transform 0.3s ease;
+  }
+
+  .kn-btn:hover svg {
+    transform: translateX(3px);
+  }
+
+  /* ========================================================
+     HIRING SECTION (2-COLUMN LAYOUT)
+     ======================================================== */
+  .kn-hiring-section {
+    padding: 110px 0;
+    color: var(--kn-text-primary);
+    position: relative;
+  }
+
+  .kn-hiring-layout {
+    display: flex;
+    gap: 48px;
+    align-items: flex-start;
+    margin-top: 40px;
+  }
+
+  /* Sidebar */
+  .kn-sidebar {
+    width: 350px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 120px;
+    z-index: 10;
+  }
+
+  .kn-contact-card {
+    background: var(--kn-surface);
+    border: 1px solid var(--kn-border);
+    border-radius: var(--kn-radius-lg);
+    padding: 48px 32px 36px;
+    position: relative;
+    margin-top: 16px;
+    box-shadow:
+      0 20px 45px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: var(--kn-transition);
+  }
+
+  .kn-contact-card:hover {
+    border-color: var(--kn-border-hover);
+    transform: translateY(-4px);
+    box-shadow:
+      0 24px 55px rgba(0, 0, 0, 0.7),
+      0 0 30px rgba(35, 169, 158, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .kn-icon-circle {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, var(--kn-accent), var(--kn-accent-dark));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: -32px;
+    left: 32px;
+    border: 3px solid #0b0c0c;
+    box-shadow: 0 8px 24px rgba(35, 169, 158, 0.45);
+  }
+
+  .kn-icon-circle svg {
+    fill: #fff;
+    width: 26px;
+    height: 26px;
+  }
+
+  .kn-contact-card h2 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 14px;
+    line-height: 1.3;
+    letter-spacing: -0.4px;
+    color: var(--kn-text-primary);
+  }
+
+  .kn-contact-card p {
+    color: var(--kn-text-secondary);
+    font-size: 14px;
+    margin-bottom: 20px;
+    line-height: 1.65;
+  }
+
+  .kn-contact-card .email {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 26px;
+    display: inline-block;
+    color: var(--kn-accent);
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(35, 169, 158, 0.45);
+    padding-bottom: 2px;
+    transition: color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .kn-contact-card .email:hover {
+    color: var(--kn-accent-hover);
+    border-bottom-color: var(--kn-accent-hover);
+  }
+
+  /* ========================================================
+     MAIN CONTENT - SEARCH & JOB LIST
+     ======================================================== */
+  .kn-main-content {
+    flex-grow: 1;
+    min-width: 0;
+  }
+
+  /* Search & Filter Bar */
+  .kn-filters {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .kn-search-box {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    background: #0f1111;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--kn-radius-md);
+    padding: 4px 20px;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+    transition: var(--kn-transition);
+  }
+
+  .kn-search-box:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .kn-search-box:focus-within {
+    border-color: var(--kn-accent);
+    background: #121515;
+    box-shadow:
+      0 0 0 3px rgba(35, 169, 158, 0.16),
+      inset 0 2px 6px rgba(0, 0, 0, 0.25);
+  }
+
+  .kn-search-box svg {
+    fill: var(--kn-text-muted);
+    width: 19px;
+    height: 19px;
+    margin-right: 14px;
+    flex-shrink: 0;
+    transition: fill 0.3s ease;
+  }
+
+  .kn-search-box:focus-within svg {
+    fill: var(--kn-accent);
+  }
+
+  .kn-search-box input {
+    border: none;
+    background: transparent;
+    color: var(--kn-text-primary);
+    padding: 12px 0;
+    width: 100%;
+    outline: none;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .kn-search-box input::placeholder {
+    color: var(--kn-text-muted);
+    font-weight: 400;
+  }
+
+  /* Job Cards */
+  .kn-job-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 0;
+  }
+
+  .kn-job-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 32px 34px;
+    background: var(--kn-surface);
+    border: 1px solid var(--kn-border);
+    border-radius: var(--kn-radius-lg);
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 12px 32px rgba(0, 0, 0, 0.48),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: var(--kn-transition);
+  }
+
+  /* Subtle left accent bar on hover */
+  .kn-job-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 20%;
+    bottom: 20%;
+    width: 3px;
+    border-radius: 0 4px 4px 0;
+    background: var(--kn-accent);
+    opacity: 0;
+    transform: scaleY(0.5);
+    transition: var(--kn-transition);
+  }
+
+  .kn-job-item:hover {
+    background: var(--kn-surface-elevated);
+    border-color: var(--kn-border-hover);
+    transform: translateY(-4px);
+    box-shadow:
+      0 20px 42px rgba(0, 0, 0, 0.65),
+      0 0 28px rgba(35, 169, 158, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .kn-job-item:hover::before {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+
+  .kn-job-info h3 {
+    font-size: clamp(19px, 2vw, 22px);
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--kn-text-primary);
+    letter-spacing: -0.4px;
+    transition: color 0.25s ease;
+  }
+
+  .kn-job-item:hover .kn-job-info h3 {
+    color: #fff;
+  }
+
+  .kn-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .kn-tag {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: var(--kn-radius-pill);
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--kn-text-secondary);
+    font-weight: 500;
+    letter-spacing: 0.2px;
+  }
+
+  .kn-tag.highlight {
+    border-color: rgba(35, 169, 158, 0.45);
+    background: var(--kn-accent-subtle);
+    color: var(--kn-accent);
+    font-weight: 600;
+  }
+
+  .no-results {
+    text-align: center;
+    color: var(--kn-text-muted);
+    padding: 56px 24px;
+    font-size: 15px;
+    display: none;
+    background: #0d0f0f;
+    border-radius: var(--kn-radius-lg);
+    border: 1px dashed rgba(35, 169, 158, 0.28);
+  }
+
+  /* ========================================================
+     JOB DETAIL VIEW
+     ======================================================== */
+  #kn-job-detail-view {
+    display: none;
+    background: var(--kn-surface);
+    padding: 44px;
+    border-radius: var(--kn-radius-lg);
+    border: 1px solid var(--kn-border);
+    box-shadow:
+      0 24px 50px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .kn-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--kn-text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 28px;
+    padding: 8px 14px;
+    border-radius: var(--kn-radius-pill);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    transition: var(--kn-transition);
+  }
+
+  .kn-back-btn svg {
+    width: 15px;
+    fill: currentColor;
+    transition: transform 0.3s ease;
+  }
+
+  .kn-back-btn:hover {
+    color: var(--kn-accent);
+    border-color: rgba(35, 169, 158, 0.4);
+    background: var(--kn-accent-subtle);
+  }
+
+  .kn-back-btn:hover svg {
+    transform: translateX(-4px);
+  }
+
+  .kn-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .kn-detail-header h2 {
+    font-size: clamp(22px, 2.4vw, 28px);
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: var(--kn-text-primary);
+    letter-spacing: -0.5px;
+    line-height: 1.3;
+  }
+
+  .kn-divider {
+    height: 1px;
+    background: linear-gradient(90deg, rgba(35, 169, 158, 0.35), rgba(255, 255, 255, 0.06), transparent);
+    margin: 28px 0;
+  }
+
+  /* Job Description Typography */
+  .kn-job-desc {
+    color: #d4d8d8;
+    text-align: left;
+  }
+
+  .kn-job-desc h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 32px;
+    margin-bottom: 16px;
+    color: var(--kn-text-primary);
+    border-left: 3px solid var(--kn-accent);
+    padding-left: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+  }
+
+  .kn-job-desc h4:first-child {
+    margin-top: 0;
+  }
+
+  .kn-job-desc h5 {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 24px 0 12px 0;
+    color: var(--kn-accent);
+  }
+
+  .kn-job-desc p,
+  .kn-job-desc li {
+    font-size: 14.5px;
+    line-height: 1.75;
+    margin-bottom: 12px;
+  }
+
+  .kn-job-desc strong {
+    color: var(--kn-text-primary);
+    font-weight: 700;
+  }
+
+  .kn-job-desc ul {
+    margin-left: 18px;
+    margin-bottom: 22px;
+  }
+
+  .kn-job-desc li {
+    list-style-type: square;
+    color: #d4d8d8;
+    padding-left: 8px;
+  }
+
+  .kn-job-desc li::marker {
+    color: var(--kn-accent);
+  }
+
+  /* View Transitions */
+  #kn-job-list-view,
+  #kn-job-detail-view {
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .fade-out {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  .fade-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ========================================================
+     CULTURE SECTION ("PHÁT TRIỂN CÙNG NHAU")
+     ======================================================== */
+  .kn-culture-section {
+    padding: 110px 0;
+    position: relative;
+  }
+
+  .kn-culture-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 52px;
+  }
+
+  .kn-culture-card {
+    background: var(--kn-surface);
+    border: 1px solid var(--kn-border);
+    border-radius: var(--kn-radius-lg);
+    padding: 44px 32px;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 14px 35px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: var(--kn-transition);
+  }
+
+  /* Subtle top glow bar on hover */
+  .kn-culture-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 24px;
+    right: 24px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--kn-accent), transparent);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .kn-culture-card:hover {
+    transform: translateY(-6px);
+    background: var(--kn-surface-elevated);
+    border-color: var(--kn-border-hover);
+    box-shadow:
+      0 22px 45px rgba(0, 0, 0, 0.65),
+      0 0 30px rgba(35, 169, 158, 0.14);
+  }
+
+  .kn-culture-card:hover::after {
+    opacity: 1;
+  }
+
+  .kn-culture-number {
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--kn-accent);
+    margin-bottom: 20px;
+    letter-spacing: -1.5px;
+    line-height: 1;
+    text-shadow: 0 4px 20px rgba(35, 169, 158, 0.3);
+  }
+
+  .kn-culture-title {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--kn-text-primary);
+    margin-bottom: 14px;
+    line-height: 1.35;
+    letter-spacing: -0.3px;
+  }
+
+  .kn-culture-text {
+    color: var(--kn-text-secondary);
+    font-size: 14.5px;
+    line-height: 1.7;
+  }
+
+  /* ========================================================
+     RESPONSIVE BREAKPOINTS
+     ======================================================== */
+  @media (max-width: 991px) {
+    .kn-hiring-section,
     .kn-culture-section {
-        padding: 100px 0;
-        position: relative;
+      padding: 80px 0;
     }
+
+    .kn-hiring-layout {
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .kn-sidebar {
+      width: 100%;
+      position: static;
+    }
+
+    .kn-filters {
+      flex-direction: column;
+    }
+
     .kn-culture-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 30px;
-        margin-top: 50px;
+      grid-template-columns: 1fr;
+      gap: 22px;
     }
-    
-    /* Thiết kế lại card đồng bộ với Job Card và Contact Card */
+  }
+
+  @media (max-width: 767px) {
+    .kn-job-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 26px 22px;
+    }
+
+    .kn-job-item .kn-btn {
+      width: 100%;
+    }
+
+    #kn-job-detail-view {
+      padding: 28px 20px;
+    }
+
+    .kn-detail-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .kn-detail-header .kn-btn {
+      width: 100%;
+    }
+
+    .kn-contact-card {
+      padding: 44px 24px 30px;
+    }
+
     .kn-culture-card {
-        background: linear-gradient(145deg, #121212, #080808); /* Đổi sang nền đen sẫm cao cấp */
-        border: 1px solid rgba(35, 169, 158, 0.2); /* Đồng bộ màu viền xanh mint */
-        border-radius: 24px; /* Đồng bộ độ bo góc */
-        padding: 45px 30px;
-        position: relative;
-        overflow: hidden;
-        transition: all 0.3s ease;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.5); /* Đồng bộ đổ bóng */
+      padding: 34px 24px;
     }
-    
-    /* Đồng bộ hiệu ứng Hover: sáng viền và nhấc lên */
-    .kn-culture-card:hover {
-        transform: translateY(-4px); 
-        border-color: rgba(35, 169, 158, 0.5);
-        box-shadow: 0 15px 35px rgba(0,0,0,0.6);
-    }
-    
-    .kn-culture-number {
-        font-size: 42px; /* Chỉnh lại size số cho thanh lịch hơn */
-        font-weight: 700;
-        color: #23a99e;
-        margin-bottom: 20px;
-        letter-spacing: -1.5px;
-    }
-    .kn-culture-title {
-        font-size: 22px;
-        font-weight: 700;
-        color: white;
-        margin-bottom: 12px;
-        line-height: 1.3;
-    }
-    .kn-culture-text {
-        color: #aaa; /* Đồng bộ màu text phụ */
-        font-size: 15px;
-        line-height: 1.6;
-    }
-
-    /* Responsive cho Culture Grid */
-    @media (max-width: 991px) {
-        .kn-hiring-layout { flex-direction: column; gap: 40px; }
-        .kn-sidebar { width: 100%; position: static; }
-        .kn-job-item { flex-direction: column; align-items: flex-start; gap: 20px; }
-        .kn-filters { flex-direction: column; }
-        .kn-culture-grid { grid-template-columns: 1fr; }
-    }
-
-    /* Hiệu ứng chuyển cảnh mượt mà */
-    #kn-job-list-view, #kn-job-detail-view {
-        transition: opacity 0.4s ease, transform 0.4s ease;
-    }
-    .fade-out {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-    .fade-in {
-        opacity: 1;
-        transform: translateY(0);
-    }
-  </style>
+  }
+</style>
 
   <script type="text/javascript">
     !function (o, c) {
