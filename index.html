@@ -331,6 +331,85 @@
         scrollbar-width: thin;
         scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
       }
+
+      /* Override Webflow inline transforms/widths on preloader */
+      .preloader {
+        transition: opacity 0.4s ease;
+      }
+
+      .preloader-fill {
+        transition: width 0.25s ease-out;
+      }
+
+      .preloader-top,
+      .preloader-bottom {
+        transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1) !important;
+      }
+
+      .preloader.is-loaded .preloader-top {
+        transform: translate3d(0, -100%, 0) !important;
+      }
+
+      .preloader.is-loaded .preloader-bottom {
+        transform: translate3d(0, 100%, 0) !important;
+      }
+
+      .preloader.is-loaded .preloader-progress {
+        opacity: 0 !important;
+        transition: opacity 0.3s ease;
+      }
+
+      /* Ensure card wrapper establishes a clean stacking context without altering layout dimensions */
+      .fl-featured-work-section .project-link-content-wrapper {
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Base poster image (top layer for both Video & Photo cards) */
+      .fl-featured-work-section .project-link-poster {
+        z-index: 2;
+        opacity: 1;
+        transition: opacity 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+        will-change: opacity;
+      }
+
+      /* Hover state: fade out top poster identically for Video & Photo Series cards */
+      .fl-featured-work-section .project-link.is-video-card:hover .project-link-poster,
+      .fl-featured-work-section .project-link.has-hover-ready:hover .project-link-poster {
+        opacity: 0 !important;
+      }
+
+      /* Keep video layer visible underneath during fade-out so there is no black flash */
+      .fl-featured-work-section .project-link.is-video-card .project-link-background-video {
+        display: block !important;
+        z-index: 1 !important;
+        opacity: 1 !important;
+      }
+
+      /* Photo Series second image layer (matches video layer placement) */
+      .project-link-hover-img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+
+      .fl-featured-work-section .project-link.has-hover-ready .project-link-hover-img {
+        opacity: 1;
+      }
+
+      /* Keep gradient overlay, text, and hover button strictly on top */
+      .fl-featured-work-section .project-overlay,
+      .fl-featured-work-section .project-link-text-wrapper,
+      .fl-featured-work-section .hover-button {
+        z-index: 3;
+      }
     </style>
   </div>
   <div class="fl-page-wrapper-projects">
@@ -1285,6 +1364,120 @@
       }
       );
     });
+  </script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+    const workCards = document.querySelectorAll(".fl-featured-work-section .project-link");
+
+    workCards.forEach((card) => {
+      const contentWrapper = card.querySelector(".project-link-content-wrapper");
+      const videoContainer = card.querySelector(".project-link-background-video");
+      const videoEl = videoContainer ? videoContainer.querySelector("video") : null;
+
+      if (!contentWrapper || !videoEl) return;
+
+      const videoUrls = (videoContainer.getAttribute("data-video-urls") || "").trim();
+      const bgImageStyle = videoEl.style.backgroundImage || window.getComputedStyle(videoEl).backgroundImage;
+
+      // 1. Video Cards: keep native video element and unify hover fade
+      if (videoUrls !== "") {
+        card.classList.add("is-video-card");
+        return;
+      }
+
+      // 2. Photo Series Cards: extract secondary image URL and preload smoothly
+      if (bgImageStyle && bgImageStyle !== "none") {
+        const match = bgImageStyle.match(/url\(["']?(.*?)["']?\)/);
+        if (!match || !match[1]) return;
+
+        const hoverSrc = match[1];
+
+        // Remove empty video wrapper so Webflow's video script doesn't interfere
+        videoContainer.remove();
+
+        const hoverImg = document.createElement("img");
+        hoverImg.alt = "";
+        hoverImg.loading = "eager";
+        hoverImg.decoding = "async";
+        hoverImg.className = "project-link-hover-img";
+        contentWrapper.insertBefore(hoverImg, contentWrapper.firstChild);
+
+        // Preload image in background so first hover is instant with zero delay
+        const preloaderImg = new Image();
+        preloaderImg.onload = function () {
+          hoverImg.src = hoverSrc;
+          requestAnimationFrame(() => {
+            card.classList.add("has-hover-ready");
+          });
+        };
+        preloaderImg.src = hoverSrc;
+      }
+    });
+  });
+  </script>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const workCards = document.querySelectorAll(".fl-featured-work-section .project-link");
+
+    workCards.forEach((card) => {
+      const contentWrapper = card.querySelector(".project-link-content-wrapper");
+      const videoContainer = card.querySelector(".project-link-background-video");
+      const videoEl = videoContainer ? videoContainer.querySelector("video") : null;
+
+      if (!contentWrapper || !videoEl) return;
+
+      // Check if this card has an actual video URL or is a Photo Series using background-image
+      const videoUrls = videoContainer.getAttribute("data-video-urls");
+      const bgImageStyle = videoEl.style.backgroundImage;
+
+      if (!videoUrls && bgImageStyle && bgImageStyle !== "none") {
+        // Extract URL from url("images/kieu2.webp")
+        const match = bgImageStyle.match(/url\(["']?(.*?)["']?\)/);
+        if (!match || !match[1]) return;
+
+        const hoverSrc = match[1];
+
+        // Hide the empty <video> wrapper so it doesn't interfere
+        videoContainer.style.display = "none";
+
+        // Create the controlled hover <img> element
+        const hoverImg = document.createElement("img");
+        hoverImg.alt = "";
+        hoverImg.className = "project-link-hover-img";
+        contentWrapper.appendChild(hoverImg);
+
+        let isLoading = false;
+        let isLoaded = false;
+
+        function loadHoverImage() {
+          if (isLoaded || isLoading) return;
+          isLoading = true;
+
+          const preloaderImg = new Image();
+          preloaderImg.onload = function () {
+            hoverImg.src = hoverSrc;
+            isLoaded = true;
+            isLoading = false;
+            // Reveal only after full load
+            requestAnimationFrame(() => {
+              hoverImg.classList.add("is-ready");
+            });
+          };
+          preloaderImg.onerror = function () {
+            // If it fails to load, do nothing—the previous poster image remains visible
+            isLoading = false;
+          };
+          preloaderImg.src = hoverSrc;
+        }
+
+        // Trigger load on hover (or touchstart for mobile)
+        card.addEventListener("mouseenter", loadHoverImage);
+        card.addEventListener("touchstart", loadHoverImage, { passive: true });
+      }
+    });
+  });
   </script>
 
   <script type="text/javascript">

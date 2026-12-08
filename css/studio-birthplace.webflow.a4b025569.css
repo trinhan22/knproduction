@@ -8575,10 +8575,11 @@ blockquote {
 }
 
 .fl-project-eyebrow {
-  letter-spacing: .075em;
+  color: var(--white-11);
+  letter-spacing: .04375em;
   text-transform: uppercase;
-  font-size: .75em;
-  font-weight: 700;
+  white-space: nowrap;
+  font-size: .8em;
   line-height: 1;
 }
 

@@ -235,40 +235,42 @@
     position: relative;
   }
 
-  .fl-act-hero-bg-layout {
-    display: flex;
+  .kn-hero-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
     gap: 18px;
     width: 100%;
     height: 100%;
-    opacity: 0.38;
-    filter: saturate(0.85) contrast(1.05);
+    padding: 0;
+    margin: 0;
+    opacity: 0.62;
+    filter: saturate(1.05) contrast(1.06);
   }
 
-  .fl-act-hero-bg-column {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    height: 100%;
-  }
-
-  .fl-act-hero-bg-column img {
-    flex: 1 1 0;
+  .kn-hero-cell {
+    position: relative;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
     border-radius: 6px;
   }
 
-  .fl-act-hero-overlay {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.45) 0%, rgba(6, 6, 6, 0.92) 85%),
-      linear-gradient(to bottom, rgba(6, 6, 6, 0.55) 0%, rgba(6, 6, 6, 0.98) 100%);
-    z-index: 2;
+  .kn-hero-cell img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
+  /* Zoom & shift ap-luc-hoc-duong slightly upward to crop its built-in top black letterbox bar */
+  .kn-hero-cell img[src*="ap-luc-hoc-duong"] {
+    transform: scale(1.16) translateY(-4%);
+    transform-origin: center bottom;
+  }
+  
   .fl-act-hero-fake-section {
     position: relative;
     z-index: 3;
@@ -1105,19 +1107,13 @@
       <section class="fl-act-hero-section">
         <div class="fl-act-hero-sticky-bg-wrapper">
           <div class="fl-act-hero-background">
-            <div class="fl-act-hero-bg-layout">
-              <div class="fl-act-hero-bg-column">
-                <img src="images/kieu.webp" loading="lazy" alt="" />
-                <img src="images/ap-luc-hoc-duong.webp" loading="lazy" alt="" />
-              </div>
-              <div class="fl-act-hero-bg-column">
-                <img src="images/buoc-qua-mua-ha2.webp" loading="lazy" alt="" />
-                <img src="images/bien-tim-chieu-hoang2.webp" loading="lazy" alt="" />
-              </div>
-              <div class="fl-act-hero-bg-column">
-                <img src="images/mua-ha-nam-do.webp" loading="lazy" alt="" />
-                <img src="images/kieu.webp" loading="lazy" alt="" />
-              </div>
+            <div class="kn-hero-grid">
+              <div class="kn-hero-cell"><img src="images/kieu.webp" loading="lazy" alt="" /></div>
+              <div class="kn-hero-cell"><img src="images/buoc-qua-mua-ha2.webp" loading="lazy" alt="" /></div>
+              <div class="kn-hero-cell"><img src="images/mua-ha-nam-do.webp" loading="lazy" alt="" /></div>
+              <div class="kn-hero-cell"><img src="images/ap-luc-hoc-duong.webp" loading="lazy" alt="" /></div>
+              <div class="kn-hero-cell"><img src="images/bien-tim-chieu-hoang2.webp" loading="lazy" alt="" /></div>
+              <div class="kn-hero-cell"><img src="images/kieu.webp" loading="lazy" alt="" /></div>
             </div>
             <div class="fl-act-hero-overlay"></div>
           </div>
@@ -1147,7 +1143,7 @@
             <div class="kn-hiring-layout">
               <!-- SIDEBAR -->
               <div class="kn-sidebar">
-                  <div class="kn-badge">Việc làm đang tuyển</div>
+                  <div class="kn-badge">Việc làm đang tuyển dụng</div>
                   
                   <div class="kn-contact-card">
                     <h2>Sẵn sàng bấm máy?</h2>
@@ -1272,10 +1268,10 @@
         <div class="page-padding">
           <div class="container-large">
             <div style="text-align: center; max-width: 700px; margin: 0 auto 20px;">
-              <div class="fl-project-eyebrow" style="color: #23a99e;">Môi trường & Quyền lợi</div>
+              <div class="fl-project-eyebrow">Environment & Benefits</div>
               <div aria-hidden="true" class="fl-spacing-2em"></div>
               <h2 class="fl-act-hero-heading tricks u-show-on-load">
-                <span class="text-weight-semibold">Phát triển</span> <span style="color: #23a99e;">Cùng nhau</span>
+                <span class="text-weight-semibold">Growing</span> <span style="color: #23a99e;">Together</span>
               </h2>
               <div aria-hidden="true" class="fl-spacing-0-875em"></div>
               <p style="color: #aaa; font-size: 16px; line-height: 1.6;">Tại KN Production, chúng tôi không chỉ tạo ra các sản phẩm truyền thông mà còn xây dựng một môi trường nơi mọi thành viên đều có thể tự do sáng tạo và phát triển.</p>
