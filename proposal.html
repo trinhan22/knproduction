@@ -1262,11 +1262,10 @@
           <div class="kn-proposal-header">
             <div class="kn-proposal-title-group">
               <div class="kn-proposal-eyebrow-row">
-                <span class="kn-badge"><span class="kn-deck-dot"></span>Proposal Deck</span>
-                <span class="kn-deck-meta-pill" id="kn-deck-page-meta">Đang chờ tệp PDF</span>
+                <span class="kn-deck-meta-pill" id="kn-deck-page-meta"></span>
               </div>
               <h1 class="kn-proposal-heading" id="kn-deck-title">KN Production — Proposal</h1>
-              <p class="kn-proposal-subtitle" id="kn-deck-subtitle">Sử dụng phím mũi tên ← →, nút bấm hoặc vuốt trên màn hình để chuyển slide.</p>
+              <p class="kn-proposal-subtitle" id="kn-deck-subtitle"></p>
             </div>
 
             <div class="kn-proposal-actions">
@@ -1669,7 +1668,6 @@
     const KN_PDF_CONFIG = {
       defaultPdfUrl: 'Proposal.pdf',
       defaultTitle: 'KN Production — Proposal',
-      defaultSubtitle: 'Sử dụng phím mũi tên ← →, nút bấm hoặc vuốt trên màn hình để chuyển slide.',
       defaultMode: 'single', // 'single' | 'spread' | 'scroll'
       allowUpload: true,
       allowDownload: true
@@ -2245,7 +2243,7 @@
           els.fallbackFrame.src = source;
           els.fallbackFrame.style.display = 'block';
           updateDownloadButton(downloadUrl || source, displayName || 'Proposal.pdf');
-          els.deckPageMeta.textContent = 'Chế độ trình duyệt';
+          els.deckPageMeta.textContent = '';
           return;
         }
         showState(
