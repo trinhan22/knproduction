@@ -1302,32 +1302,6 @@
         scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
       }
 
-      /* Override Webflow inline transforms/widths on preloader (đồng bộ index.html) */
-      .preloader {
-        transition: opacity 0.4s ease;
-      }
-
-      .preloader-fill {
-        transition: width 0.25s ease-out;
-      }
-
-      .preloader-top,
-      .preloader-bottom {
-        transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1) !important;
-      }
-
-      .preloader.is-loaded .preloader-top {
-        transform: translate3d(0, -100%, 0) !important;
-      }
-
-      .preloader.is-loaded .preloader-bottom {
-        transform: translate3d(0, 100%, 0) !important;
-      }
-
-      .preloader.is-loaded .preloader-progress {
-        opacity: 0 !important;
-        transition: opacity 0.3s ease;
-      }
     </style>
   </div>
 

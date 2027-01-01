@@ -1238,31 +1238,54 @@
         scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
       }
 
-      /* Preloader transitions (đồng bộ index.html) */
+      /* Preloader GPU-friendly */
       .preloader {
-        transition: opacity 0.4s ease;
+        contain: layout style;
+      }
+
+      .preloader-progress {
+        will-change: opacity, transform;
+        transform: translate3d(0, 0, 0);
+        backface-visibility: hidden;
       }
 
       .preloader-fill {
-        transition: width 0.25s ease-out;
+        width: 100% !important;
+        clip-path: inset(0 100% 0 0);
+        will-change: clip-path;
+        transition: clip-path 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       .preloader-top,
       .preloader-bottom {
-        transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1) !important;
+        height: 50.2%;
+        will-change: transform;
+        backface-visibility: hidden;
+        transform: translate3d(0, 0, 0);
       }
 
       .preloader.is-loaded .preloader-top {
+        transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1) !important;
         transform: translate3d(0, -100%, 0) !important;
       }
 
       .preloader.is-loaded .preloader-bottom {
+        transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1) !important;
         transform: translate3d(0, 100%, 0) !important;
       }
 
       .preloader.is-loaded .preloader-progress {
         opacity: 0 !important;
-        transition: opacity 0.3s ease;
+        transition: opacity 0.25s ease;
+      }
+
+      /* Tạm dừng animation nặng phía sau cho tới khi rèm mở xong */
+      html.kn-is-preloading .kn-proposal-header,
+      html.kn-is-preloading .kn-pdf-shell,
+      html.kn-is-preloading .kn-spinner,
+      html.kn-is-preloading .page-background:after,
+      html.kn-is-preloading .noise-overlay:after {
+        animation-play-state: paused !important;
       }
     </style>
   </div>
@@ -1790,42 +1813,91 @@
   <script src="js/jquery.inview.min.js" async></script>
 
   <!-- Fallback đóng preloader mượt mà (đồng bộ hiệu ứng mở màn với index.html) -->
-  <script>
-    (function () {
-      const preloader = document.querySelector('.preloader');
-      const fill = document.querySelector('.preloader-fill');
-      if (!preloader || !fill) return;
+<script>
+  (function () {
+    const preloader = document.querySelector('.preloader');
+    const fill = document.querySelector('.preloader-fill');
+    const topCurtain = document.querySelector('.preloader-top');
+    const logo = document.querySelector('.preloader-logo-base');
+    if (!preloader || !fill) {
+      window.__knPreloaderDone = Promise.resolve();
+      return;
+    }
 
-      let progress = 0;
-      let done = false;
+    document.documentElement.classList.add('kn-is-preloading');
 
-      const ticker = setInterval(function () {
-        if (done) return;
-        progress = Math.min(88, progress + Math.max(4, (90 - progress) * 0.25));
-        fill.style.width = progress + '%';
-      }, 90);
+    let resolveDone;
+    window.__knPreloaderDone = new Promise(function (resolve) {
+      resolveDone = resolve;
+    });
 
-      function finishPreloader() {
-        if (done) return;
-        done = true;
-        clearInterval(ticker);
-        fill.style.width = '100%';
-        setTimeout(function () {
-          preloader.classList.add('is-loaded');
-          setTimeout(function () {
-            preloader.style.display = 'none';
-          }, 900);
-        }, 220);
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let finished = false;
+    let opened = false;
+
+    function cleanup() {
+      if (finished) return;
+      finished = true;
+      preloader.style.display = 'none';
+      document.documentElement.classList.remove('kn-is-preloading');
+      resolveDone();
+    }
+
+    function openCurtain() {
+      if (opened) return;
+      opened = true;
+      fill.style.clipPath = 'inset(0 0% 0 0)';
+
+      if (reducedMotion) {
+        cleanup();
+        return;
       }
 
-      if (document.readyState === 'complete') {
-        finishPreloader();
-      } else {
-        window.addEventListener('load', finishPreloader, { once: true });
-        setTimeout(finishPreloader, 2600);
-      }
-    })();
-  </script>
+      setTimeout(function () {
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            preloader.classList.add('is-loaded');
+            if (topCurtain) {
+              topCurtain.addEventListener('transitionend', function onEnd(e) {
+                if (e.propertyName === 'transform') {
+                  topCurtain.removeEventListener('transitionend', onEnd);
+                  cleanup();
+                }
+              });
+            }
+            setTimeout(cleanup, 1000);
+          });
+        });
+      }, 280);
+    }
+
+    // Nhích mượt 1 lần, kiểm tra !opened để tránh ghi đè ngược khi load từ cache
+    requestAnimationFrame(function () {
+      if (!opened) fill.style.clipPath = 'inset(0 40% 0 0)';
+    });
+
+    const logoReady = logo
+      ? (logo.complete
+          ? (logo.decode ? logo.decode().catch(function () {}) : Promise.resolve())
+          : new Promise(function (res) {
+              logo.addEventListener('load', function () {
+                if (logo.decode) logo.decode().catch(function () {}).finally(res);
+                else res();
+              }, { once: true });
+              logo.addEventListener('error', res, { once: true });
+            }))
+      : Promise.resolve();
+
+    const domReady = document.readyState !== 'loading'
+      ? Promise.resolve()
+      : new Promise(function (res) {
+          document.addEventListener('DOMContentLoaded', res, { once: true });
+        });
+
+    Promise.all([domReady, logoReady]).then(openCurtain);
+    setTimeout(openCurtain, 1200);
+  })();
+</script>
 
   <script>
     var tricksWord = document.getElementsByClassName("tricks");
