@@ -538,17 +538,24 @@
       </div>
     </div>
     <main class="main-wrapper u--relative">
-      <header data-poster-url="images/6614ee44bfb66db1290298b8_StudioBirthplacehighlightReelHDv2mov-poster-00001.jpg"
+      <header
+        data-poster-url="images/6614ee44bfb66db1290298b8_StudioBirthplacehighlightReelHDv2mov-poster-00001.jpg"
         data-video-urls="images/6614ee44bfb66db1290298b8_StudioBirthplacehighlightReelHDv2mov-transcode.mp4,images/6614ee44bfb66db1290298b8_StudioBirthplacehighlightReelHDv2mov-transcode.webm"
-        data-autoplay="true" data-loop="true" data-wf-ignore="true" data-w-id="24678f9f-e49d-d44d-ba0a-464d30d96189"
+        data-autoplay="false" data-loop="true" data-wf-ignore="true"
+        data-w-id="24678f9f-e49d-d44d-ba0a-464d30d96189"
         class="section-hero-home w-background-video w-background-video-atom">
-        <video id="24678f9f-e49d-d44d-ba0a-464d30d96189-video" autoplay="" loop=""
+        <video
+          id="24678f9f-e49d-d44d-ba0a-464d30d96189-video"
+          loop
+          muted
+          playsinline
+          preload="metadata"
+          poster="images/6614ee44bfb66db1290298b8_StudioBirthplacehighlightReelHDv2mov-poster-00001.jpg"
           style="background-image:url(&quot;images/6614ee44bfb66db1290298b8_StudioBirthplacehighlightReelHDv2mov-poster-00001.jpg&quot;)"
-          muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover">
-          <source src="images/6614ee44bfb66db1290298b8_StudioBirthplacehighlightReelHDv2mov-transcode.mp4"
-            data-wf-ignore="true" />
-          <source src="images/6614ee44bfb66db1290298b8_StudioBirthplacehighlightReelHDv2mov-transcode.mp4"
-            data-wf-ignore="true" />
+          data-wf-ignore="true" data-object-fit="cover">
+          <source
+            src="images/6614ee44bfb66db1290298b8_StudioBirthplacehighlightReelHDv2mov-transcode.mp4"
+            type="video/mp4" data-wf-ignore="true" />
         </video>
         <div class="hero-overlay"></div>
         <div class="relative-position">
@@ -1249,6 +1256,105 @@
 
     }
   </script>
+
+  <script>
+    (function () {
+      const heroVideo = document.getElementById('24678f9f-e49d-d44d-ba0a-464d30d96189-video');
+      const preloader = document.querySelector('.preloader');
+      if (!heroVideo) return;
+
+      const topPanel = preloader ? preloader.querySelector('.preloader-top') : null;
+      const bottomPanel = preloader ? preloader.querySelector('.preloader-bottom') : null;
+
+      let hasPlayed = false;
+      let observer = null;
+      let pollTimer = null;
+      let fallbackTimer = null;
+
+      function startHeroVideo() {
+        if (hasPlayed) return;
+        hasPlayed = true;
+
+        if (observer) observer.disconnect();
+        if (pollTimer) clearInterval(pollTimer);
+        if (fallbackTimer) clearTimeout(fallbackTimer);
+
+        heroVideo.muted = true;
+        heroVideo.playsInline = true;
+
+        if (heroVideo.readyState > 0) {
+          try {
+            heroVideo.currentTime = 0;
+          } catch (e) {}
+        }
+
+        const playPromise = heroVideo.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {
+            // Dự phòng nếu trình duyệt di động (VD: chế độ tiết kiệm pin) chặn phát tự động
+            const unlockPlay = () => heroVideo.play().catch(() => {});
+            window.addEventListener('touchstart', unlockPlay, { once: true, passive: true });
+            window.addEventListener('click', unlockPlay, { once: true });
+            window.addEventListener('scroll', unlockPlay, { once: true, passive: true });
+          });
+        }
+      }
+
+      function isPreloaderClosed() {
+        if (!preloader || !preloader.isConnected) return true;
+
+        const style = window.getComputedStyle(preloader);
+        if (
+          style.display === 'none' ||
+          style.visibility === 'hidden' ||
+          parseFloat(style.opacity) === 0
+        ) {
+          return true;
+        }
+
+        // Phòng trường hợp Webflow chỉ trượt 2 cánh rèm ra ngoài khung hình mà chưa set display: none
+        if (topPanel && bottomPanel) {
+          const topRect = topPanel.getBoundingClientRect();
+          const bottomRect = bottomPanel.getBoundingClientRect();
+          if (
+            topRect.height > 0 &&
+            bottomRect.height > 0 &&
+            topRect.bottom <= 2 &&
+            bottomRect.top >= window.innerHeight - 2
+          ) {
+            return true;
+          }
+        }
+
+        return false;
+      }
+
+      heroVideo.pause();
+
+      if (isPreloaderClosed()) {
+        startHeroVideo();
+        return;
+      }
+
+      observer = new MutationObserver(() => {
+        if (isPreloaderClosed()) startHeroVideo();
+      });
+
+      const opts = { attributes: true, attributeFilter: ['style', 'class'] };
+      observer.observe(preloader, opts);
+      if (topPanel) observer.observe(topPanel, opts);
+      if (bottomPanel) observer.observe(bottomPanel, opts);
+
+      // Kiểm tra dự phòng nếu transition chạy bằng CSS mà không cập nhật inline style ở frame cuối
+      pollTimer = setInterval(() => {
+        if (isPreloaderClosed()) startHeroVideo();
+      }, 150);
+
+      // Chốt an toàn: vẫn tự phát sau 10 giây nếu hiệu ứng loading bị kẹt
+      fallbackTimer = setTimeout(startHeroVideo, 10000);
+    })();
+  </script>
+
   <script>
 
     const staggeredText = document.querySelectorAll('.tricks');
