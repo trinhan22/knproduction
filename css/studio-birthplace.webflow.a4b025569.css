@@ -6906,21 +6906,24 @@ blockquote {
 
 .partners-wrapper {
   width: 100%;
-  height: 100%;
+  height: 0;
   padding-top: 100%;
   position: relative;
 }
 
 .partners-orbit-1 {
+  --orbit-radius: 50%; /* Bán kính vòng đặt tâm logo (đẩy vào/ra vòng chấm tại đây) */
+  --logo-size: 18%;    /* Kích thước đồng đều cho cả 8 logo */
+
   background-image: url("https://cdn.prod.website-files.com/6465c08bc2eb8d26649eade8/65dfaea0cd8b3bbf15654e26_dots.fullCircle.webp");
   background-position: 50%;
   background-repeat: no-repeat;
   background-size: cover;
-  border: 4px dotted rgba(0, 0, 0, 0);
+  border: 0;
   border-radius: 100%;
-  width: 90%;
-  height: 90%;
-  margin: 5%;
+  width: 80%;
+  height: 80%;
+  margin: 10%;
   position: absolute;
   top: 0%;
   bottom: 0%;
@@ -6930,72 +6933,87 @@ blockquote {
 
 .partner-logo-link {
   position: absolute;
+  top: auto;
+  bottom: auto;
+  left: auto;
+  right: auto;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  translate: -50% -50%; /* Căn tâm logo mà không xung đột với transform rotate của Webflow */
 }
 
-.partner-logo-link.greenpeace {
-  top: 18%;
-  left: -7%;
+/* 8 vị trí cách đều 45° theo chiều kim đồng hồ từ đỉnh 12h */
+.partner-logo-link.wwf {
+  /* 0° - 12h */
+  top: calc(50% - var(--orbit-radius));
+  left: 50%;
 }
 
 .partner-logo-link.seah-shepherd {
-  top: 12%;
-  right: 2%;
-}
-
-.partner-logo-link.splash-and-burn {
-  top: auto;
-  bottom: 9%;
-  left: auto;
-  right: 4%;
+  /* 45° - 1h30 */
+  top: calc(50% - var(--orbit-radius) * 0.7071);
+  left: calc(50% + var(--orbit-radius) * 0.7071);
 }
 
 .partner-logo-link.waterbear {
-  bottom: 45%;
-  right: -12%;
+  /* 90° - 3h */
+  top: 50%;
+  left: calc(50% + var(--orbit-radius));
+}
+
+.partner-logo-link.splash-and-burn {
+  /* 135° - 4h30 */
+  top: calc(50% + var(--orbit-radius) * 0.7071);
+  left: calc(50% + var(--orbit-radius) * 0.7071);
 }
 
 .partner-logo-link.plastic-oceans {
-  bottom: -5%;
-  right: 38%;
-}
-
-.partner-logo-link.wwf {
-  top: -8%;
-  left: 46%;
+  /* 180° - 6h */
+  top: calc(50% + var(--orbit-radius));
+  left: 50%;
 }
 
 .partner-logo-link.un {
-  bottom: 9%;
-  left: 4%;
+  /* 225° - 7h30 */
+  top: calc(50% + var(--orbit-radius) * 0.7071);
+  left: calc(50% - var(--orbit-radius) * 0.7071);
 }
 
 .partner-logo-link.discovery {
-  top: 48%;
-  left: -12%;
+  /* 270° - 9h */
+  top: 50%;
+  left: calc(50% - var(--orbit-radius));
 }
 
-.partners-greenpeace {
-  width: 8.6875em;
+.partner-logo-link.greenpeace {
+  /* 315° - 10h30 */
+  top: calc(50% - var(--orbit-radius) * 0.7071);
+  left: calc(50% - var(--orbit-radius) * 0.7071);
 }
 
-.partners-sea-shepherd {
-  width: 5.5625em;
-}
-
-.partners-splash-and-burn {
-  width: 4.5625em;
-}
-
-.partners-waterbear {
-  width: 8.125em;
-}
-
-.partners-plastic-oceans {
-  filter: brightness(0%) contrast(200%) grayscale() invert();
-  width: 6.625em;
+/* Đồng nhất kích thước, gỡ toàn bộ filter mất màu & transform lệch */
+.partners-greenpeace,
+.partners-sea-shepherd,
+.partners-splash-and-burn,
+.partners-waterbear,
+.partners-plastic-oceans,
+.partners-wwf,
+.partners-un,
+.partners-discovery {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: none;
+  transform: none;
 }
 
 .partners-orbit-2 {
+  box-sizing: border-box;
   border: 4px dotted #4e6a87;
   border-radius: 100%;
   width: 65%;
@@ -7009,6 +7027,7 @@ blockquote {
 }
 
 .partners-orbit-3 {
+  box-sizing: border-box;
   border: 4px dotted #4e6a87;
   border-radius: 100%;
   width: 40%;
@@ -7021,30 +7040,17 @@ blockquote {
   right: 0%;
 }
 
-.partners-wwf {
-  width: 5.5625em;
-  transform: translateX(-22px);
-}
-
-.partners-un {
-  filter: brightness(0%) hue-rotate(157deg) contrast(200%) invert() grayscale() saturate(200%);
-  width: 5em;
-}
-
-.partners-discovery {
-  filter: invert();
-  width: 7.125em;
-}
-
 .orbit-logo {
-  width: 6.7em;
-  height: auto;
+  width: 20%;
+  height: 20%;
+  object-fit: contain;
   margin: auto;
   position: absolute;
   top: 0;
   bottom: 0;
   left: 0;
   right: 0;
+  filter: none;
 }
 
 .hero-overlay {
